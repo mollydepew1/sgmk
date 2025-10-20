@@ -1,0 +1,19 @@
+aws:
+  role_arn: "arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole"
+  bucket: "sagemaker-us-east-1-123456789012"
+  region: "us-east-1"
+
+sagemaker:
+  endpoint_name: "yolo-endpoint"
+  # This value will be provided by the SageMaker Pipeline execution
+  model_package_arn: "arn:aws:sagemaker:us-east-1:123456789012:model-package/your-model-package-arn"
+  instance_type: "ml.m5.large"
+  initial_instance_count: 1
+  ecr_repository: "yolo-serving"
+  image_tag: "latest"
+
+training:
+  model_type: "yolov8s.pt"
+  epochs: 50
+  batch_size: 16
+  img_size: 640
