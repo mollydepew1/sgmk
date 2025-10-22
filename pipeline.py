@@ -199,9 +199,12 @@ if __name__ == "__main__":
     aws_config = config['aws']
     training_config = config['training']
     sagemaker_config = config['sagemaker']
+    mlflow_config = config['mlflow']
+
+    # Add MLflow config to hyperparameters
+    training_hyperparameters = {**training_config, **mlflow_config}
 
     # Construct the ECR image URI from config
-    # Note: You need to add 'ecr_repository' and 'image_tag' to your config.yaml
     account_id = aws_config['role_arn'].split(':')[4]
     ecr_image_uri = f"{account_id}.dkr.ecr.{aws_config['region']}.amazonaws.com/{sagemaker_config.get('ecr_repository', 'yolo-serving')}:{sagemaker_config.get('image_tag', 'latest')}"
 
@@ -210,7 +213,7 @@ if __name__ == "__main__":
         role_arn=aws_config['role_arn'],
         default_bucket=aws_config['bucket'],
         region=aws_config['region'],
-        training_hyperparameters=training_config,
+        training_hyperparameters=training_hyperparameters,
         ecr_image_uri=ecr_image_uri
     )
 

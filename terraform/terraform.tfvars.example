@@ -1,0 +1,11 @@
+# AWS Configuration
+aws_region      = "us-east-1"
+s3_bucket_name  = "sagemaker-mlops-bucket-123456789012"  # Must be globally unique
+
+# SageMaker Configuration
+sagemaker_role_name = "AmazonSageMaker-ExecutionRole"
+
+# MLflow Configuration
+mlflow_db_instance_class = "db.t3.micro"  # Use db.t3.small or larger for production
+mlflow_db_username       = "mlflow"
+mlflow_db_password       = "CHANGE_ME_STRONG_PASSWORD"  # Use a strong password!

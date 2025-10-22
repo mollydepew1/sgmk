@@ -12,11 +12,11 @@ provider "aws" {
 }
 
 # S3 bucket for SageMaker artifacts
-resource "aws_s3_bucket" "sagemaker_bucket" {
+resource "aws_s3_bucket" "sagemaker_mlops_bucket" {
   bucket = var.s3_bucket_name
 
   tags = {
-    Name = "SageMaker Bucket"
+    Name = "SageMaker MLOps Bucket"
   }
 }
 
@@ -65,8 +65,8 @@ resource "aws_iam_policy" "sagemaker_s3_access" {
         ],
         Effect   = "Allow",
         Resource = [
-          aws_s3_bucket.sagemaker_bucket.arn,
-          "${aws_s3_bucket.sagemaker_bucket.arn}/*"
+          aws_s3_bucket.sagemaker_mlops_bucket.arn,
+          "${aws_s3_bucket.sagemaker_mlops_bucket.arn}/*"
         ]
       }
     ]

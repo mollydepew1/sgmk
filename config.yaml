@@ -17,3 +17,7 @@ training:
   epochs: 50
   batch_size: 16
   img_size: 640
+
+mlflow:
+  tracking_uri: "file:./mlruns"
+  experiment_name: "YOLO_Object_Detection"

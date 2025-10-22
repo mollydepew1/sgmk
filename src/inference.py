@@ -1,11 +1,14 @@
 import os
 import json
 import torch
+import yaml
 from PIL import Image
 import numpy as np
 from io import BytesIO
 import base64
 from ultralytics import YOLO
+
+
 
 def model_fn(model_dir):
     """Load the model from disk"""

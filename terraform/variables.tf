@@ -15,3 +15,23 @@ variable "sagemaker_role_name" {
   type        = string
   default     = "AmazonSageMaker-ExecutionRole"
 }
+
+# MLflow Variables
+variable "mlflow_db_instance_class" {
+  description = "The instance class for the MLflow RDS database."
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "mlflow_db_username" {
+  description = "The username for the MLflow database."
+  type        = string
+  default     = "mlflow"
+  sensitive   = true
+}
+
+variable "mlflow_db_password" {
+  description = "The password for the MLflow database."
+  type        = string
+  sensitive   = true
+}
